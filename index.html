@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102333">
+<title>AYKA TECH | Tarım ve Hayvancılık</title>
+<meta name="description" content="AYKA TECH - Sağım sistemleri, süt soğutma, teknik servis, hayvan izleme ve çiftlik teknolojileri.">
+
+<style>
+:root {
+  --navy:#102333;
+  --navy2:#19394a;
+  --green:#27865d;
+  --light:#f3f7f5;
+  --text:#263744;
+  --muted:#71808a;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial, sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1200px;margin:auto}
+
+/* HEADER */
+header{
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 15px #0000000b;
+}
+.nav{
+  min-height:85px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo img{width:90px;height:auto;object-fit:contain}
+.logo-text{
+  font-size:21px;
+  font-weight:900;
+  color:var(--navy);
+}
+.logo-text small{
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--green);
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  font-size:13px;
+  font-weight:bold;
+}
+.nav-links a:hover{color:var(--green)}
+.btn{
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:7px;
+  font-weight:bold;
+  font-size:13px;
+  transition:.2s;
+  cursor:pointer;
+  border:0;
+}
+.btn-green{background:var(--green);color:white}
+.btn-green:hover{background:#1c6948;transform:translateY(-2px)}
+.btn-outline{border:1px solid #ffffff90;color:white}
+.menu-btn{
+  display:none;
+  border:0;
+  background:var(--navy);
+  color:white;
+  padding:10px 14px;
+  border-radius:6px;
+  font-size:20px;
+}
+
+/* HERO */
+.hero{
+  background:
+  radial-gradient(circle at 80% 25%,#39765d 0%,transparent 32%),
+  linear-gradient(120deg,#0c1e2b,#1b4050);
+  color:white;
+  padding:100px 0;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:50px;
+}
+.eyebrow{
+  color:#8bd3aa;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(38px,5vw,65px);
+  line-height:1.12;
+  margin:22px 0;
+  letter-spacing:-2px;
+}
+.hero p{
+  color:#d0dce3;
+  font-size:16px;
+  max-width:570px;
+  margin-bottom:30px;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{
+  min-height:320px;
+  border:1px solid #ffffff30;
+  border-radius:20px;
+  background:linear-gradient(145deg,#ffffff1b,#ffffff05);
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  position:relative;
+  overflow:hidden;
+}
+.hero-card:before{
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  border:1px solid #8bd3aa70;
+  border-radius:50%;
+  top:20px;
+  right:20px;
+  box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff04;
+}
+.hero-card h2{font-size:28px;position:relative}
+.hero-card p{font-size:13px;margin:10px 0 0;position:relative}
+
+/* GENERAL */
+section{padding:85px 0}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title span{
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.section-title h2{
+  color:var(--navy);
+  font-size:clamp(28px,4vw,40px);
+  margin:12px 0;
+}
+.section-title p{color:var(--muted)}
+
+/* SERVICES */
+.services{background:var(--light)}
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.service{
+  padding:28px;
+  background:white;
+  border:1px solid #e5ece8;
+  border-radius:12px;
+  transition:.25s;
+}
+.service:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px #10233312;
+  border-color:#9ccdb0;
+}
+.service-icon{
+  width:48px;
+  height:48px;
+  background:#eaf4ee;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  font-size:22px;
+}
+.service h3{color:var(--navy);margin:18px 0 8px;font-size:18px}
+.service p{font-size:13px;color:var(--muted)}
+
+/* DELAVAL */
+.delaval{
+  background:var(--navy);
+  color:white;
+}
+.delaval-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.delaval h2{font-size:38px;margin:15px 0}
+.delaval p{color:#c8d6df;margin-bottom:22px}
+.delaval-box{
+  border:1px solid #ffffff30;
+  border-radius:18px;
+  padding:40px;
+  background:linear-gradient(140deg,#ffffff15,#ffffff04);
+}
+.delaval-box strong{font-size:35px;letter-spacing:3px}
+.delaval-box span{display:block;color:#9fd3b2;font-size:12px;letter-spacing:2px}
+
+/* ABOUT */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.about-box{
+  background:var(--light);
+  padding:35px;
+  border-radius:15px;
+}
+.about-box h3{color:var(--navy);margin-bottom:15px}
+.about-box p{color:var(--muted);font-size:14px}
+
+/* CONTACT */
+.contact{background:var(--light)}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.contact-card{
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  border:1px solid #e5ece8;
+}
+.contact-card h3{color:var(--navy);margin-bottom:20px}
+.contact-item{
+  padding:13px 0;
+  border-bottom:1px solid #edf0ef;
+  font-size:14px;
+}
+.contact-item strong{display:block;color:var(--green)}
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+  width:100%;
+  padding:13px;
+  margin-bottom:13px;
+  border:1px solid #dce5e0;
+  border-radius:7px;
+  font:inherit;
+  font-size:14px;
+}
+.contact-form textarea{min-height:110px;resize:vertical}
+
+/* CTA */
+.cta{
+  background:#eaf4ee;
+  padding:45px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.cta h2{color:var(--navy);font-size:27px}
+.cta p{color:var(--muted);font-size:14px}
+
+/* FOOTER */
+footer{
+  background:#0b1a25;
+  color:white;
+  padding:55px 0 25px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:40px;
+}
+footer h3,footer h4{margin-bottom:15px}
+footer p,footer a{
+  color:#b9c8d1;
+  font-size:13px;
+}
+.footer-links{display:grid;gap:9px}
+.copyright{
+  border-top:1px solid #ffffff20;
+  margin-top:35px;
+  padding-top:20px;
+  font-size:12px;
+  color:#8fa1ac;
+}
+.whatsapp-float{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:90;
+  background:#20b968;
+  color:white;
+  padding:15px 19px;
+  border-radius:50px;
+  font-weight:bold;
+  box-shadow:0 5px 20px #0003;
+}
+
+/* MOBILE */
+@media(max-width:850px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:85px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px;
+    flex-direction:column;
+    box-shadow:0 10px 20px #0001;
+  }
+  .nav-links.active{display:flex}
+  .menu-btn{display:block}
+  .hero-grid,.delaval-grid,.about-grid,.contact-grid{
+    grid-template-columns:1fr;
+  }
+  .hero{padding:65px 0}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+  section{padding:60px 0}
+  .service-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta{flex-direction:column;align-items:flex-start;padding:27px}
+  .hero-card{min-height:240px}
+  .logo img{width:65px}
+  .logo-text{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <img src="logo.webp" alt="AYKA TECH Logo">
+      <div class="logo-text">
+        AYKA TECH
+        <small>TARIM VE HAYVANCILIK</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#anasayfa">Ana Sayfa</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#delaval">DeLaval</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="anasayfa">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Hayvancılık teknolojileri</div>
+      <h1>Hayvancılıkta Teknoloji, Güvenilir Çözümler.</h1>
+      <p>
+        Sağım sistemleri, süt soğutma, yemleme teknolojileri,
+        hayvan izleme ve profesyonel teknik servis çözümleri.
+        İşletmenizin her aşamasında yanınızdayız.
+      </p>
+      <div class="hero-buttons">
+        <a href="#hizmetler" class="btn btn-green">Hizmetlerimizi İncele</a>
+        <a href="#iletisim" class="btn btn-outline">Bize Ulaşın</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h2>AYKA TECH</h2>
+      <p>
+        Projelendirme · Montaj · Teknik Servis · Bakım · Danışmanlık
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="hizmetler">
+  <div class="container">
+    <div class="section-title">
+      <span>HİZMETLERİMİZ</span>
+      <h2>İşletmeniz İçin Teknolojik Çözümler</h2>
+      <p>Hayvancılık işletmelerine yönelik profesyonel hizmetler.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service">
+        <div class="service-icon">⚙</div>
+        <h3>Sağım Sistemleri</h3>
+        <p>Sağım ekipmanları, sistem kurulumu ve teknik çözümler.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">❄</div>
+        <h3>Süt Soğutma Tankları</h3>
+        <p>Süt soğutma sistemleri ve ekipman çözümleri.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">🔧</div>
+        <h3>Teknik Servis ve Bakım</h3>
+        <p>Arıza tespiti, bakım, onarım ve teknik destek.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">🐄</div>
+        <h3>Hayvan İzleme</h3>
+        <p>Hayvan takibi ve akıllı sürü yönetimi teknolojileri.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">🌾</div>
+        <h3>Yemleme Sistemleri</h3>
+        <p>Modern yemleme ekipmanları ve otomasyon çözümleri.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">📐</div>
+        <h3>Projelendirme</h3>
+        <p>Çiftlik planlama ve profesyonel teknik danışmanlık.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">🏭</div>
+        <h3>Hayvancılık Ekipmanları</h3>
+        <p>İşletme ihtiyaçlarına yönelik tamamlayıcı ekipmanlar.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">🛠</div>
+        <h3>Montaj ve Kurulum</h3>
+        <p>Profesyonel ekipman montajı ve sistem kurulumu.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">💡</div>
+        <h3>Teknik Danışmanlık</h3>
+        <p>İşletmenize uygun teknoloji ve sistem seçimi.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DELAVAL -->
+<section class="delaval" id="delaval">
+  <div class="container delaval-grid">
+    <div>
+      <div class="eyebrow">Marka ve çözümler</div>
+      <h2>DeLaval Sistemleri</h2>
+      <p>
+        DeLaval ürünleri, sağım sistemleri ve hayvancılık
+        teknolojileri hakkında bilgi almak için AYKA TECH
+        ile iletişime geçebilirsiniz.
+      </p>
+      <a href="#iletisim" class="btn btn-green">Bilgi Alın</a>
+    </div>
+
+    <div class="delaval-box">
+      <strong>DeLaval</strong>
+      <span>DAIRY FARMING SOLUTIONS</span>
+      <p style="margin-top:25px">
+        Modern süt üretimi ve hayvancılık teknolojileri.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="hakkimizda">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow">AYKA TECH</div>
+      <h2 style="font-size:35px;color:var(--navy);margin:15px 0">
+        Tarım ve Hayvancılıkta Güvenilir Çözüm Ortağınız.
+      </h2>
+      <p style="color:var(--muted)">
+        AYKA TECH, hayvancılık işletmelerinin teknolojik
+        ihtiyaçlarına yönelik sağım, soğutma, yemleme,
+        otomasyon, montaj ve teknik servis hizmetleri sunar.
+        Burdur ve çevre illerde bireysel ve kurumsal
+        müşterilere çözüm odaklı yaklaşır.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3>Neden AYKA TECH?</h3>
+      <p>
+        ✓ İhtiyaca yönelik sistem çözümleri<br><br>
+        ✓ Teknik servis ve bakım desteği<br><br>
+        ✓ Projelendirme ve danışmanlık<br><br>
+        ✓ Hayvancılık teknolojilerine odaklı hizmet<br><br>
+        ✓ Burdur ve çevre illere hizmet
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="iletisim">
+  <div class="container">
+    <div class="section-title">
+      <span>İLETİŞİM</span>
+      <h2>AYKA TECH ile İletişime Geçin</h2>
+      <p>Servis, montaj, arıza ve danışmanlık taleplerinizi iletin.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <h3>İletişim Bilgileri</h3>
+
+        <div class="contact-item">
+          <strong>Telefon / WhatsApp 1</strong>
+          <a href="tel:+905384627677">0538 462 76 77</a>
+          <br>
+          <a target="_blank" rel="noopener" href="https://wa.me/905384627677">WhatsApp üzerinden yazın</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Telefon / WhatsApp 2</strong>
+          <a href="tel:+905425960046">0542 596 00 46</a>
+          <br>
+          <a target="_blank" rel="noopener" href="https://wa.me/905425960046">WhatsApp üzerinden yazın</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>E-posta 1</strong>
+          <a href="mailto:cetinilter@outlook.com">cetinilter@outlook.com</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>E-posta 2</strong>
+          <a href="mailto:s.yildirim1979@hotmail.com">s.yildirim1979@hotmail.com</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Hizmet Bölgesi</strong>
+          Burdur ve çevre iller
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <h3>Hızlı Talep Formu</h3>
+
+        <form class="contact-form" onsubmit="sendRequest(event)">
+          <input id="name" type="text" placeholder="Adınız Soyadınız" required>
+          <input id="phone" type="tel" placeholder="Telefon Numaranız" required>
+
+          <select id="subject" required>
+            <option value="">Talep Konusu Seçin</option>
+            <option>Sağım Sistemi</option>
+            <option>Süt Soğutma</option>
+            <option>Teknik Servis / Arıza</option>
+            <option>Montaj ve Kurulum</option>
+            <option>Hayvan İzleme</option>
+            <option>Yemleme Sistemi</option>
+            <option>Danışmanlık</option>
+            <option>Diğer</option>
+          </select>
+
+          <textarea id="message" placeholder="Talebinizi açıklayın..." required></textarea>
+
+          <button type="submit" class="btn btn-green" style="width:100%">
+            Talebi E-posta ile İlet
+          </button>
+          <p style="font-size:11px;color:var(--muted);margin-top:10px">
+            Bu form e-posta uygulamanızı açar. Henüz veritabanına kayıt yapmaz.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2>Teknik desteğe mi ihtiyacınız var?</h2>
+        <p>AYKA TECH ile iletişime geçin, ihtiyacınıza uygun çözümü birlikte değerlendirelim.</p>
+      </div>
+      <a class="btn btn-green" href="https://wa.me/905384627677" target="_blank" rel="noopener">
+        WhatsApp Destek
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>AYKA TECH</h3>
+        <p>Tarım ve Hayvancılık Teknolojileri</p>
+        <p>Burdur ve çevre iller.</p>
+      </div>
+
+      <div>
+        <h4>Kurumsal</h4>
+        <div class="footer-links">
+          <a href="#hakkimizda">Hakkımızda</a>
+          <a href="#hizmetler">Hizmetlerimiz</a>
+          <a href="#delaval">DeLaval</a>
+          <a href="#iletisim">İletişim</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>İletişim</h4>
+        <div class="footer-links">
+          <a href="tel:+905384627677">0538 462 76 77</a>
+          <a href="tel:+905425960046">0542 596 00 46</a>
+          <a href="mailto:cetinilter@outlook.com">E-posta 1</a>
+          <a href="mailto:s.yildirim1979@hotmail.com">E-posta 2</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> AYKA TECH. Tüm hakları saklıdır.
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/905384627677"
+   target="_blank" rel="noopener">
+   WhatsApp
+</a>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("active");
+  });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function sendRequest(event){
+  event.preventDefault();
+
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const subject=document.getElementById("subject").value;
+  const message=document.getElementById("message").value.trim();
+
+  if(!name || !phone || !subject || !message){
+    alert("Lütfen bütün alanları doldurun.");
+    return;
+  }
+
+  const body=
+    "Ad Soyad: "+name+"\n"+
+    "Telefon: "+phone+"\n"+
+    "Talep: "+subject+"\n"+
+    "Açıklama: "+message;
+
+  const mailto=
+    "mailto:cetinilter@outlook.com,s.yildirim1979@hotmail.com"+
+    "?subject="+encodeURIComponent("AYKA TECH - Yeni Talep")+
+    "&body="+encodeURIComponent(body);
+
+  window.location.href=mailto;
+}
+</script>
+
+</body>
+</html>
